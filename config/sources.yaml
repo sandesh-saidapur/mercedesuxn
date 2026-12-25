@@ -1,0 +1,10 @@
+# Apple's public customer-review feed returns at most 500 of the newest reviews per app and country.
+# Each run adds new reviews to the local database, so the history grows over time.
+max_pages: 10
+home: Mercedes-Benz
+compare_with: [BMW, Audi]
+compare_countries: [de, at, ch, gb, fr, it, es]
+apps:
+  - {brand: Mercedes-Benz, app_id: 1487652920, countries: [de, at, ch, gb, fr, it, es, nl, be, pl, pt, se]}
+  - {brand: BMW, app_id: 1519034860, countries: [de, at, ch, gb, fr, it, es]}
+  - {brand: Audi, app_id: 440464115, countries: [de, at, ch, gb, fr, it, es]}

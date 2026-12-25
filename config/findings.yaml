@@ -1,0 +1,37 @@
+# What came out when the reviews behind the numbers were read (AI-assisted, 25 December 2026).
+# No review is quoted. "from"/"to" limit the check date or name the app version an explanation belongs to.
+spot_check: {read: 71, correct: 65}  # automatic matches behind the three recommendations
+alerts:
+  - check: release
+    signal: low_rating
+    period: 1.53.0
+    note: 'Ursache gefunden: Das Update lief nur noch ab iOS 16. Besitzer älterer iPhones konnten die App nicht mehr nutzen.'
+  - check: release
+    signal: low_rating
+    period: 1.73.1
+    note: 'Keine einzelne Ursache gefunden: gemischte Beschwerden, zum Beispiel über veraltete Fahrzeugdaten, Werbung und Kosten. Kann Zufall sein.'
+  - check: weekly
+    signal: send_to_car
+    from: 2026-02-01
+    to: 2026-04-15
+    note: 'Ursache eingegrenzt: Orte aus Google Maps kamen mit falscher Adresse im Auto an (sechs Personen, vier Länder). Kein Alarm bei den Versionen, weil die Version schon zwei Monate alt war.'
+  - check: weekly
+    signal: any_theme
+    from: 2026-02-01
+    to: 2026-04-15
+    note: 'Gleiche Ursache wie beim Thema „Ziel vom Handy ans Auto senden“.'
+  - check: weekly
+    signal: route_editing
+    from: 2026-05-01
+    to: 2026-06-30
+    note: 'Kein Defekt: vier Wünsche nach Zwischenzielen und Rückweg. Kann Zufall sein.'
+  - check: weekly
+    signal: any_theme
+    from: 2026-05-01
+    to: 2026-06-30
+    note: 'Keine einzelne Ursache gefunden: verschiedene Navigationsthemen. Kann Zufall sein.'
+  - check: weekly
+    signal: charging_planning
+    from: 2026-09-01
+    to: 2026-10-31
+    note: 'Kein klarer Defekt: Der Anbieter-Filter kam in dieser Zeit dazu, viele wünschen mehr Auswahl. Eine Person meldet fehlende Ladestationen nach einem Update.'

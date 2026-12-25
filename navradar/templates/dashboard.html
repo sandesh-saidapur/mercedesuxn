@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navigations-Radar</title>
+<style>
+:root{color-scheme:light;--page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--ring:rgba(11,11,11,.10);
+--s1:#257de0;--s2:#f47230;--s3:#00b894;--quiet:#9dc8f7;--crit:#dc3c3d;--warn:#fbb315;--wash:rgba(37,125,224,.08)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--ring:rgba(255,255,255,.10);
+--s1:#338ced;--s2:#e76624;--s3:#00a888;--quiet:#1757ac;--wash:rgba(51,140,237,.14)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:32px 24px 64px}
+h1{font-size:28px;line-height:1.2;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:19px;line-height:1.3;margin:0 0 4px}
+p{margin:0 0 12px;max-width:72ch}
+.sub{color:var(--ink2);font-size:14px;margin:0 0 16px}
+[role=tablist]{display:flex;gap:4px;margin:24px 0;border-bottom:1px solid var(--axis);overflow-x:auto}
+[role=tab]{appearance:none;background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font:inherit;color:var(--ink2);cursor:pointer;white-space:nowrap}
+[role=tab][aria-selected=true]{color:var(--ink);font-weight:600;border-color:var(--s1)}
+:focus-visible{outline:2px solid var(--s1);outline-offset:2px;border-radius:4px}
+.card{background:var(--surface);border:1px solid var(--ring);border-radius:10px;padding:20px 22px;margin:0 0 20px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:0 0 20px}
+.tiles .card{margin:0}
+.tile-label{font-size:14px;color:var(--ink2)}
+.tile-value{font-size:32px;font-weight:600;line-height:1.25}
+.tile-note{font-size:14px;color:var(--ink2)}
+.rec{display:grid;grid-template-columns:28px 1fr;gap:4px 12px;padding:16px 0;border-top:1px solid var(--grid)}
+.rec:first-of-type{border-top:0;padding-top:4px}
+.rec b.n{font-size:20px;color:var(--ink2);font-weight:600}
+.rec h3{font-size:16px;margin:2px 0}
+.rec dl{grid-column:2;margin:0;display:grid;grid-template-columns:max-content 1fr;gap:2px 12px;font-size:15px}
+.rec dt{color:var(--ink2)}.rec dd{margin:0}
+.filters{display:flex;gap:12px;align-items:center;margin:0 0 16px;font-size:15px;flex-wrap:wrap}
+select{font:inherit;padding:6px 10px;border-radius:6px;border:1px solid var(--axis);background:var(--surface);color:var(--ink);max-width:100%}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--ink2);margin:0 0 8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+svg{display:block;width:100%;overflow:visible}
+svg text{font:13px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--ink2)}
+svg text.row,svg text.val{fill:var(--ink)}svg text.val{font-weight:600}
+.hit{fill:transparent}.g:hover .band,.g:focus .band{fill:var(--wash)}.g{outline:none}.band{fill:transparent}
+.g:focus-visible .band{stroke:var(--s1);stroke-width:2}
+#tip{position:fixed;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--axis);border-radius:8px;padding:8px 12px;font-size:14px;max-width:300px;box-shadow:0 4px 16px rgba(0,0,0,.14);opacity:0;z-index:9}
+#tip b{display:block}#tip span{display:block;color:var(--ink2)}
+details{margin-top:12px;font-size:15px}summary{cursor:pointer;color:var(--ink2)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
+th,td{text-align:left;padding:7px 12px 7px 0;border-bottom:1px solid var(--grid);vertical-align:top}
+th{color:var(--ink2);font-weight:500}td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.badge{display:inline-flex;gap:6px;align-items:center;font-weight:600;white-space:nowrap}
+.badge::before{font-size:13px}.badge.crit::before{content:"▲";color:var(--crit)}.badge.warn::before{content:"●";color:var(--warn)}
+@media (max-width:640px){main{padding:20px 14px 48px}.card{padding:16px}.rec dl{grid-template-columns:1fr}.rec dd{margin-bottom:6px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Navigations-Radar</h1>
+<p class="sub" id="meta"></p>
+<div role="tablist" aria-label="Ansichten">
+<button role="tab" id="t0" aria-controls="v0">Überblick</button>
+<button role="tab" id="t1" aria-controls="v1">Produkt</button>
+<button role="tab" id="t2" aria-controls="v2">Entwicklung</button>
+<button role="tab" id="t3" aria-controls="v3">Methode</button>
+</div>
+<section role="tabpanel" id="v0" aria-labelledby="t0"></section>
+<section role="tabpanel" id="v1" aria-labelledby="t1"></section>
+<section role="tabpanel" id="v2" aria-labelledby="t2"></section>
+<section role="tabpanel" id="v3" aria-labelledby="t3"></section>
+</main>
+<div id="tip" role="status"></div>
+<script type="application/json" id="data">{{ payload }}</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),T=D.themes;
+const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
+const num=(x,d=0)=>x.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=(x,d=1)=>num(100*x,d)+'\u00a0%';
+const day=s=>s.split('-').reverse().join('.');
+const plural=(n,one,many)=>num(n)+' '+(n===1?one:many);
+const SIG=k=>k==='low_rating'?'Anteil 1–2 Sterne':k==='any_theme'?'Alle Navigationsthemen':T[k].label;
+function el(tag,attrs={},...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs))k==='text'?e.textContent=v:e.setAttribute(k,v);e.append(...kids);return e}
+function svg(tag,attrs={},text){const e=document.createElementNS(NS,tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;return e}
+const tip=$('tip');
+function showTip(lines,x,y){tip.replaceChildren(...lines.map((l,i)=>el(i?'span':'b',{text:l})));tip.style.opacity=1;const r=tip.getBoundingClientRect();
+ tip.style.left=Math.max(8,Math.min(x+14,innerWidth-r.width-8))+'px';tip.style.top=(y+16+r.height>innerHeight?y-r.height-12:y+16)+'px'}
+const hideTip=()=>tip.style.opacity=0;
+function hover(g,lines){g.setAttribute('tabindex',0);g.setAttribute('role','img');g.setAttribute('aria-label',lines.join(', '));
+ g.addEventListener('pointermove',e=>showTip(lines,e.clientX,e.clientY));g.addEventListener('pointerleave',hideTip);
+ g.addEventListener('focus',()=>{const r=g.getBoundingClientRect();showTip(lines,r.left+r.width/2,r.top+r.height/2)});g.addEventListener('blur',hideTip)}
+function table(head,rows){const t=el('table'),tr=el('tr');head.forEach(h=>tr.append(el('th',{text:h.replace('#',''),...(h[0]==='#'?{class:'num'}:{})})));t.append(el('thead',{},tr));
+ const b=el('tbody');rows.forEach(r=>{const x=el('tr');r.forEach((c,i)=>{const td=el('td',head[i][0]==='#'?{class:'num'}:{});td.append(c instanceof Node?c:String(c));x.append(td)});b.append(x)});t.append(b);return el('div',{class:'scroll'},t)}
+const asTable=(h,r)=>{const d=el('details');d.append(el('summary',{text:'Als Tabelle anzeigen'}),table(h,r));return d};
+function card(title,sub,...kids){return el('div',{class:'card'},el('h2',{text:title}),el('p',{class:'sub',text:sub}),...kids)}
+function ticks(max){const raw=max/4,p=10**Math.floor(Math.log10(raw)),s=[1,2,2.5,5,10].map(m=>m*p).find(v=>v>=raw),o=[];for(let v=0;v<max+s*.999;v+=s)o.push(+v.toPrecision(6));return o}
+const wrap=(s,n)=>{const o=[''];s.split(' ').forEach(w=>{(o[o.length-1]+' '+w).trim().length>n?o.push(w):o[o.length-1]=(o[o.length-1]+' '+w).trim()});return o};
+
+/* Horizontal dots with 95 % ranges. rows: {label, points:[{v,lo,hi,color,tip}], show} */
+function dotChart(rows,fmt){
+ const box=el('div');box.draw=()=>{const W=box.clientWidth||900,small=W<620,L=small?0:Math.min(330,W*.36),R=small?54:64,H=small?64:Math.max(38,16+14*rows[0].points.length),top=6,h=top+rows.length*H+28;
+ const max=Math.max(...rows.flatMap(r=>r.points.map(p=>p.hi))),tk=ticks(max),X=v=>L+v/tk[tk.length-1]*(W-L-R);
+ const s=svg('svg',{viewBox:`0 0 ${W} ${h}`,height:h});
+ tk.forEach(v=>{s.append(svg('line',{x1:X(v),x2:X(v),y1:top,y2:h-24,stroke:v?'var(--grid)':'var(--axis)'}));s.append(svg('text',{x:X(v),y:h-6,'text-anchor':v?'middle':'start'},fmt(v)))});
+ rows.forEach((r,i)=>{const y0=top+i*H,k=r.points.length,labelH=small?22:0;const g=svg('g',{class:'g'});g.append(svg('rect',{class:'band',x:0,y:y0,width:W,height:H,rx:4}));
+  if(small)g.append(svg('text',{class:'row',x:0,y:y0+16},r.label));else{const w=wrap(r.label,Math.floor(L/7.4));w.forEach((t,j)=>g.append(svg('text',{class:'row',x:4,y:y0+H/2+5+(j-(w.length-1)/2)*16},t)))}
+  r.points.forEach((p,j)=>{const y=y0+labelH+(H-labelH)*(j+.5)/k*.86+(H-labelH)*.07;g.append(svg('line',{x1:X(p.lo),x2:X(p.hi),y1:y,y2:y,stroke:p.color,'stroke-width':2,'stroke-linecap':'round',opacity:.55}));
+   g.append(svg('circle',{cx:X(p.v),cy:y,r:5,fill:p.color,stroke:'var(--surface)','stroke-width':2}));if(p.show)g.append(svg('text',{class:'val',x:X(p.hi)+8,y:y+4.5},fmt(p.v)))});
+  hover(g,[r.label,...r.points.map(p=>p.tip)]);s.append(g)});box.replaceChildren(s)};return box}
+
+/* Columns per check with the comparison level as a short line. mode: release | weekly */
+function watchChart(mode,sig){const box=el('div');box.draw=()=>{const all=D.watch[mode].items,W=box.clientWidth||900,L=44,B=mode==='weekly'?34:54,top=26,h=300,n=all.length;
+ const max=Math.max(.001,...all.map(r=>Math.max(r.signals[sig].share,r.signals[sig].base))),tk=ticks(max),Y=v=>h-B-v/tk[tk.length-1]*(h-B-top),bw=(W-L)/n;const s=svg('svg',{viewBox:`0 0 ${W} ${h}`,height:h});
+ tk.forEach(v=>{s.append(svg('line',{x1:L,x2:W,y1:Y(v),y2:Y(v),stroke:v?'var(--grid)':'var(--axis)'}));s.append(svg('text',{x:L-8,y:Y(v)+4,'text-anchor':'end'},pct(v,tk[1]<.01?1:0)))});
+ const step=Math.ceil((mode==='weekly'?58:46)/bw),labels=[];let lastLabel=-99;
+ all.forEach((r,i)=>{const q=r.signals[sig],x=L+i*bw,w=Math.max(2,Math.min(24,bw-(bw<10?2:4))),cx=x+bw/2,y=Y(q.share),bh=h-B-y,c=q.alert?'var(--crit)':'var(--quiet)',rad=Math.min(4,bh,w/2);const g=svg('g',{class:'g'});
+  g.append(svg('rect',{class:'band',x,y:top-20,width:bw,height:h-B-top+20,rx:4}));
+  if(bh>0)g.append(svg('path',{d:`M${cx-w/2},${h-B}v${-(bh-rad)}q0,${-rad} ${rad},${-rad}h${w-2*rad}q${rad},0 ${rad},${rad}v${bh-rad}z`,fill:c}));
+  g.append(svg('line',{x1:cx-w/2-1,x2:cx+w/2+1,y1:Y(q.base),y2:Y(q.base),stroke:'var(--ink)','stroke-width':2}));
+  if(q.alert&&cx-lastLabel>64){const near=all.filter((_,j)=>Math.abs(j-i)*bw<30+w/2).map(o=>Y(o.signals[sig].share));labels.push(svg('text',{class:'val',x:cx,y:Math.min(...near)-8,'text-anchor':'middle','pointer-events':'none'},'▲ Alarm'));lastLabel=cx}
+  if((n-1-i)%step===0){const d=mode==='weekly'?r.name:r.day;if(mode==='weekly')g.append(svg('text',{x:cx,y:h-B+18,'text-anchor':'middle'},d.slice(8)+'.'+d.slice(5,7)+'.'+d.slice(2,4)));else{g.append(svg('text',{x:cx,y:h-B+18,'text-anchor':'middle'},r.name));g.append(svg('text',{x:cx,y:h-B+35,'text-anchor':'middle'},d.slice(5,7)+'/'+d.slice(2,4)))}}
+  hover(g,[mode==='weekly'?`Prüfung am ${day(r.name)}, letzte vier Wochen`:`Version ${r.name} (ab ${day(r.day)})`,`${pct(q.share)} – ${num(q.hits)} von ${num(r.reviews)} Bewertungen`,`Zu erwarten: ${pct(q.base)} (aus ${num(r.base_reviews)} Bewertungen davor)`,q.alert?'Alarm: Anstieg ist kaum Zufall':q.p<.05&&q.hits>1?'Schwaches Signal: beobachten':'Kein auffälliger Anstieg']);s.append(g)});s.append(...labels);box.replaceChildren(s)};return box}
+
+function powerChart(){const box=el('div'),P=D.power,cols={2:'var(--s1)',3:'var(--s2)',5:'var(--s3)'},f=Object.keys(P.factors);box.draw=()=>{const W=box.clientWidth||900,L=52,R=16,top=10,B=46,h=280,lx=Math.log10,X=v=>L+(lx(v)-lx(50))/(lx(10000)-lx(50))*(W-L-R),Y=v=>h-B-v*(h-B-top);const s=svg('svg',{viewBox:`0 0 ${W} ${h}`,height:h});
+ [0,.25,.5,.75,1].forEach(v=>{s.append(svg('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:v?'var(--grid)':'var(--axis)'}));s.append(svg('text',{x:L-8,y:Y(v)+4,'text-anchor':'end'},pct(v,0)))});
+ [50,100,300,1000,3000,10000].forEach(v=>s.append(svg('text',{x:X(v),y:h-B+18,'text-anchor':v===10000?'end':'middle'},num(v))));s.append(svg('text',{x:L+(W-L-R)/2,y:h-6,'text-anchor':'middle'},'Bewertungen pro Version'));
+ f.forEach(k=>{s.append(svg('polyline',{points:P.volumes.map((v,i)=>X(v)+','+Y(P.factors[k][i])).join(' '),fill:'none',stroke:cols[k],'stroke-width':2,'stroke-linejoin':'round'}))});
+ P.volumes.forEach((v,i)=>{const a=i?(X(P.volumes[i-1])+X(v))/2:L,b=i<P.volumes.length-1?(X(P.volumes[i+1])+X(v))/2:W-R,g=svg('g',{class:'g'});g.append(svg('rect',{class:'band',x:a,y:top,width:b-a,height:h-B-top}));f.forEach(k=>g.append(svg('circle',{cx:X(v),cy:Y(P.factors[k][i]),r:4,fill:cols[k],stroke:'var(--surface)','stroke-width':2})));
+  hover(g,[`${num(v)} Bewertungen pro Version`,...f.map(k=>`${k}-mal so häufig: ${pct(P.factors[k][i],0)} erkannt`)]);s.append(g)});box.replaceChildren(s)};box.cols=cols;return box}
+const legend=items=>{const l=el('div',{class:'legend'});items.forEach(([t,c])=>{const i=el('i');i.style.background=c;l.append(el('span',{},i,t))});return l};
+const redraw=()=>document.querySelectorAll('[role=tabpanel]:not([hidden]) .card > div').forEach(b=>b.draw&&b.draw());
+
+/* ---------- views ---------- */
+const E=D.scopes.europa,top3=E.rank.slice(0,3),last=m=>D.watch[m].items[D.watch[m].items.length-1],alertNow=['release','weekly'].some(m=>Object.values(last(m).signals).some(q=>q.alert));
+const alerts=['release','weekly'].flatMap(m=>D.watch[m].episodes.map(e=>({...e,mode:m,day:m==='weekly'?e.first_alert:e.from_day}))).sort((a,b)=>b.day.localeCompare(a.day));
+const topAlert=alerts.filter(a=>a.mode==='weekly'&&T[a.signal]&&a.day>=D.from).sort((a,b)=>a.q-b.q)[0];
+$('meta').textContent=`Öffentliche App-Store-Bewertungen der ${D.home} App, zwölf europäische Länder, ${day(D.from)} bis ${day(D.as_of)}`;
+function overview(){const v=$('v0');const tile=(l,a,n)=>el('div',{class:'card'},el('div',{class:'tile-label',text:l}),el('div',{class:'tile-value',text:a}),el('div',{class:'tile-note',text:n}));
+ const recs=el('div',{class:'card'},el('h2',{text:'Drei Empfehlungen'}),el('p',{class:'sub',text:'Die drei Themen, die pro 100 Bewertungen die meisten Sterne kosten. Maßnahmen und Messgrößen sind Vorschläge.'}));
+ top3.forEach((r,i)=>{const t=T[r.theme],dl=el('dl');[['Warum',`${plural(r.mentions,'Nennung','Nennungen')}, im Schnitt ${num(5-r.stars_lost,1)} Sterne`],...(t.evidence?[['Beim Lesen gefunden',t.evidence]]:[]),['Maßnahme',t.action],['Messgröße',t.measure],['Zuständig (Annahme)',t.owner]].forEach(([a,b])=>dl.append(el('dt',{text:a}),el('dd',{text:b})));recs.append(el('div',{class:'rec'},el('b',{class:'n',text:i+1}),el('h3',{text:t.label}),dl))});
+ v.append(el('div',{class:'tiles'},tile('Bewertungen',num(E.reviews),'in den letzten zwölf Monaten'),tile('Mit Navigationsproblem',pct(E.nav_reviews/E.reviews),`${num(E.nav_reviews)} Bewertungen`),tile('Update-Wächter heute',alertNow?'▲ Alarm':'Kein Alarm',`Version ${last('release').name} und letzte vier Wochen`)),recs,
+ el('div',{class:'card'},el('h2',{text:'So sind die Zahlen zu lesen'}),el('p',{text:'Die Bewertungen betreffen vor allem die App, nicht direkt die Navigation im Auto. Es sind öffentliche Daten mit kleinen Fallzahlen: Sie zeigen, wo man genauer hinsehen sollte, und ersetzen keine internen Daten.'})))}
+function product(scope='europa'){const v=$('v1'),S=D.scopes[scope];const sel=el('select',{id:'scope'});[['europa','Europa (zwölf Länder)'],['dach','Deutschland, Österreich, Schweiz'],['rest','Übriges Europa']].forEach(([k,t])=>{const o=el('option',{value:k,text:t});if(k===scope)o.selected=true;sel.append(o)});sel.onchange=()=>{product(sel.value);$('scope').focus()};
+ const rank=dotChart(S.rank.map(r=>({label:T[r.theme].label,points:[{v:r.impact,lo:r.impact_low,hi:r.impact_high,color:'var(--s1)',show:true,tip:`${num(r.impact,1)} verlorene Sterne pro 100 Bewertungen (Bereich ${num(r.impact_low,1)} bis ${num(r.impact_high,1)}); ${plural(r.mentions,'Nennung','Nennungen')}; Rang ${r.rank_low} bis ${r.rank_high}`}]})),x=>num(x,Number.isInteger(x)?0:1));
+ const brands=Object.keys(S.brands).sort((a,b)=>(b===D.home)-(a===D.home)||a.localeCompare(b)),col={},pal=['var(--s1)','var(--s2)','var(--s3)'];brands.forEach((b,i)=>col[b]=pal[i]);
+ const get=(t,b)=>S.compare.find(c=>c.theme===t&&c.brand===b),cmpRows=S.rank.map(r=>({label:T[r.theme].label,points:brands.map(b=>{const c=get(r.theme,b);return{v:c.share,lo:c.low,hi:c.high,color:col[b],tip:`${b}: ${pct(c.share)} (Bereich ${pct(c.low)} bis ${pct(c.high)})`}})}));
+ const lead=S.rank.filter(r=>get(r.theme,D.home).gap_low>.0005).map(r=>T[r.theme].label);
+ v.replaceChildren(el('div',{class:'filters'},el('label',{for:'scope',text:'Region'}),sel),
+ card('Welche Probleme kosten die meisten Sterne?',`Verlorene Sterne pro 100 Bewertungen, mit 95-%-Bereich. ${num(S.reviews)} Bewertungen, davon ${num(S.nav_reviews)} mit Navigationsproblem.`,rank,asTable(['Thema','#Nennungen','#Ø Sterne','#Wirkung','Bereich','Rang','#Chance auf Top 3'],S.rank.map(r=>[T[r.theme].label,num(r.mentions),r.mentions?num(5-r.stars_lost,1):'–',num(r.impact,2),`${num(r.impact_low,2)}–${num(r.impact_high,2)}`,`${r.rank_low}–${r.rank_high}`,pct(r.top3_chance,0)]))),
+ card('Ist das bei anderen Marken auch so?',`Anteil der Bewertungen mit dem Thema, gleicher Zeitraum und gleiche Ländermischung. ${lead.length?'Auffällig höher bei '+D.home+': '+lead.join('; ')+'. Das ist ein Hinweis, kein Beweis: Bei elf geprüften Themen kann einer davon Zufall sein.':'In dieser Region gibt es keinen klaren Unterschied.'}`,legend(brands.map(b=>[`${b} (${num(S.brands[b])})`,col[b]])),dotChart(cmpRows,x=>pct(x,1).replace(',0','')),asTable(['Thema',...brands.map(b=>'#'+b)],S.rank.map(r=>[T[r.theme].label,...brands.map(b=>pct(get(r.theme,b).share))]))));redraw()}
+function engineering(mode='weekly',sig=topAlert?topAlert.signal:'low_rating'){const v=$('v2'),pick=(id,opts,val,fn)=>{const s=el('select',{id});opts.forEach(([k,t])=>{const o=el('option',{value:k,text:t});if(k===val)o.selected=true;s.append(o)});s.onchange=()=>{fn(s.value);$(id).focus()};return s};
+ const items=D.watch[mode].items,pc=powerChart(),rel=D.watch.release.items,R=D.watch.release,K=D.watch.weekly,weekly=mode==='weekly';
+ v.replaceChildren(el('div',{class:'filters'},el('label',{for:'mode',text:'Prüfung'}),pick('mode',[['weekly','Jede Woche'],['release','Nach App-Version']],mode,m=>engineering(m,sig)),el('label',{for:'sig',text:'Signal'}),pick('sig',Object.keys(items[0].signals).map(k=>[k,SIG(k)]),sig,k=>engineering(mode,k))),
+ card('Update-Wächter: Wird ein Problem plötzlich häufiger?',weekly?'Jeden Montag: letzte vier Wochen (Balken) gegen das halbe Jahr davor (Strich). Findet auch Fehler, die ohne neue App-Version entstehen.':'Jede Version (Balken) gegen die drei Versionen davor (Strich). Seit Januar 2025.',watchChart(mode,sig),asTable([weekly?'Prüfung am':'Version (ab)','#Anteil','#Zu erwarten','#Treffer','#Bewertungen','Ergebnis'],items.map(r=>{const q=r.signals[sig];return[weekly?day(r.name):`${r.name} (${day(r.day)})`,pct(q.share),pct(q.base),num(q.hits),num(r.reviews),q.alert?'Alarm':'–']}))),
+ card('Alle Alarme seit Januar 2025',`Ein Alarm heißt: Bitte diese Bewertungen lesen. Er ist noch kein Beweis. Auch ohne echte Änderung wären bei ${num(R.checks)} Versionen seit 2020 etwa ${num(R.false_alarms,1)} Fehlalarme zu erwarten und bei der Wochenprüfung etwa ${num(K.false_alarms,1)} pro Jahr.`,table(['Erster Alarm','Signal','#Neu','#Zu erwarten','Ergebnis beim Lesen'],alerts.map(a=>[a.mode==='weekly'?day(a.first_alert):`Version ${a.first_alert} (${day(a.from_day)})`,SIG(a.signal),`${num(a.hits)} von ${num(a.reviews)}`,pct(a.base_share),a.note||'Noch nicht geprüft']))),
+ card('Wie viele Daten braucht der Wächter?',`Simulierte Chance, eine Zunahme zu erkennen, wenn ein Thema normalerweise in ${pct(D.power.base)} der Bewertungen vorkommt. Aktuell gibt es etwa ${num(Math.round(rel.reduce((s,r)=>s+r.reviews,0)/rel.length/10)*10)} Bewertungen pro Version.`,legend(Object.keys(D.power.factors).map(k=>[k+'-mal so häufig',pc.cols[k]])),pc,asTable(['Bewertungen',...Object.keys(D.power.factors).map(k=>'#'+k+'-mal')],D.power.volumes.map((n,i)=>[num(n),...Object.values(D.power.factors).map(f=>pct(f[i],0))]))),
+ card('Wer könnte welches Thema lösen?','Die Zuordnung ist eine Annahme und sollte mit dem Team geprüft werden.',table(['Zuständig (Annahme)','Thema','#Nennungen','#Ø Sterne','Vorschlag'],E.rank.map(r=>[T[r.theme].owner,T[r.theme].label,num(r.mentions),r.mentions?num(5-r.stars_lost,1):'–',T[r.theme].action]))));redraw()}
+function method(){const A=Object.fromEntries(D.accuracy.map(a=>[a.theme,a])),all=A['all themes (micro)'],any=A['any theme'];
+ const li=(...t)=>{const u=el('ul');t.forEach(x=>u.append(el('li',{text:x})));return u};
+ $('v3').append(all?card('Wie gut erkennt das System die Themen?',`${num(D.labelled)} Texte wurden von einer KI markiert. Die eine Hälfte diente zum Entwickeln, die andere nur zum Testen.`,
+ el('p',{text:`Über alle Themen: F1 ${num(all.f1,2)} (95-%-Bereich ${num(D.accuracy_ci[0],2)} bis ${num(D.accuracy_ci[1],2)}). Ob ein Text überhaupt ein Navigationsproblem nennt: F1 ${num(any.f1,2)}. Nachkontrolle: Von ${num(D.spot_check.read)} Zuordnungen hinter den drei Empfehlungen waren ${num(D.spot_check.correct)} richtig, ebenfalls mit KI gelesen.`}),
+ table(['Thema','#Genauigkeit','#Gefunden','#F1','#Testfälle'],D.accuracy.filter(a=>T[a.theme]).map(a=>[T[a.theme].label,pct(a.precision,0),pct(a.recall,0),num(a.f1,2),num(a.support)]))):card('Wie gut erkennt das System die Themen?','Nicht messbar: Zu viele markierte Bewertungen sind nicht mehr öffentlich abrufbar.'),
+ card('So funktioniert es','Vier Schritte, ein Befehl.',li('Sammeln: öffentliche Bewertungen laden, ohne Namen der Verfasser.','Sortieren: Suchmuster in zehn Sprachen und ein mehrsprachiges Sprachmodell ordnen jeden Text elf Themen zu.','Bewerten: Häufigkeit und verlorene Sterne ergeben eine Rangfolge mit Unsicherheit.','Überwachen: Jede App-Version und jede Woche wird mit der Zeit davor verglichen, Land für Land.')),
+ card('Grenzen','Diese Punkte gehören zu jeder Aussage aus diesen Daten.',li('Bewertungen kommen von Menschen, die besonders zufrieden oder unzufrieden sind. Sie sind nicht repräsentativ.',`Der öffentliche Zugang liefert höchstens 500 Bewertungen pro Land. Für Deutschland reicht er nur bis zum ${day(D.germany_from)} zurück.`,'Für viele Themen gibt es weniger als 20 Nennungen. Die Reihenfolge der mittleren Plätze ist unsicher.','Markierungen und Suchmuster stammen von derselben KI. Die Genauigkeit ist deshalb eher zu gut geschätzt; ein Mensch sollte die Markierungen prüfen.','Die Wochenprüfung entstand, nachdem der Fehler mit Google Maps beim Lesen aufgefallen war. Sie zeigt, dass er früh erkennbar war, ist aber kein unabhängiger Beweis.')))}
+overview();product();engineering();method();
+const tabs=[...document.querySelectorAll('[role=tab]')],panels=tabs.map(t=>$(t.getAttribute('aria-controls')));
+function open_(i,focus){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;panels[j].hidden=i!==j});if(focus)tabs[i].focus();hideTip();redraw();history.replaceState(null,'','#'+['ueberblick','produkt','entwicklung','methode'][i])}
+tabs.forEach((t,i)=>{t.onclick=()=>open_(i);t.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d)open_((i+d+4)%4,true)}});
+open_(Math.max(0,['#ueberblick','#produkt','#entwicklung','#methode'].indexOf(location.hash)));
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(redraw,80)});
+</script>
+</body>
+</html>

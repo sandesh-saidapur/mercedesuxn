@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+# Raw review texts stay on this machine: only code, labels by review ID and aggregates are published.
+data/
+# Personal notes
+private/

@@ -1,0 +1,119 @@
+# Navigation themes. "owner" is an assumption about who would fix the problem, to be corrected by the team.
+# "action" and "measure" are proposals for the discussion with the team.
+# "evidence" is what came out when the reviews were read (AI-assisted, 25 December 2026).
+# "keywords" are regular expressions in the review languages (de, en, fr, it, es, nl, sv, pl, pt, ko).
+themes:
+  route_editing:
+    label: Route anpassen (Zwischenziele, Alternativen)
+    owner: Routenplanung
+    action: 'Zwischenziele in der Routenplanung der App anbieten und die ganze Route ans Auto senden.'
+    measure: 'Anteil der Routen mit mindestens einem Zwischenziel; weniger Nennungen im nächsten Release.'
+    evidence: '16 von 21 Personen wünschen sich Zwischenziele in der App. Im Auto gibt es sie laut einer Bewertung schon.'
+    keywords:
+      - 'zwischen(ziel|stop|halt|station|punkt)|mehrere[nr]? (stop|station|ziel|halt)'
+      - 'way ?points?|multi(ple)?[- ](stops?|destinations?|leg)|(more than one|several|additional|temporary|intermediate) (stops?|destinations?)'
+      - 'étapes?\b|plusieurs (destinations|arrêts)|points? de passage|\btappe?\b|più (destinazioni|fermate)'
+      - '(paradas?|destinos?|puntos?)( de destino)? (intermedi|múltiples)|varias paradas|várias paragens|paragens intermédias'
+      - 'tussen(stop|stops|punt|punten|bestemming)|meerdere (stops|bestemmingen)'
+      - 'delmål|flera (stopp|destinationer)|przystank|경유지'
+      - 'alternative[nr]? route|routen(option|alternativ)|rundkurs|rutas? alternativ|alternative routes?|aller[- ]retour|ida y vuelta|round ?trip|itinéraires? alternatif|(edit|chang)\w* (a |the )?route|route.{0,25}(frei|selbst) (defin|änder)'
+  charging_planning:
+    label: Ladeplanung anpassen (Anbieter, Preis, Leistung)
+    owner: Ladeplanung
+    action: 'Die gewählten Anbieter nach einem Neustart behalten. Danach Filter für Preis und hohe Ladeleistung ergänzen.'
+    measure: 'Anteil der Fahrten, bei denen Fahrer den geplanten Ladestopp manuell ändern.'
+    evidence: 'Einen Filter für Anbieter gibt es laut zwei Bewertungen inzwischen. Offen bleiben die gespeicherte Auswahl, der Preis und weitere Anbieter.'
+    keywords:
+      - '(anbieter|betreiber|ladepartner|ladestation|ladesäule|ladekarte|ionity|enbw|fastned|supercharger).{0,70}(filter|auswähl|auswahl|bevorzug|präfer|favorit|ausschließ|ausblend)'
+      - '(filter|bevorzug|präfer|favorit|ausschließ|ausblend).{0,70}(anbieter|betreiber|lades(äule|tation)|ladepunkt|schnelllad|ionity)'
+      - '(filter|prefer|exclude|select|choos).{0,60}(charg(er|ing)( station| point| stop)?s?\b|provider|network operator)|(charging (provider|operator|station|stop)|charger)s?.{0,60}(filter|prefer|exclude)'
+      - '(filtr|préf[éè]r|choisir|sélectionner).{0,60}(borne|opérateur)|borne.{0,90}(filtr|préf[éè]r|tarif)|fournisseur.{0,20}borne'
+      - '(filtr|prefer).{0,60}(colonnin|cargador|operador de carga)|(filter|voorkeur).{0,60}(laadpa(al|len)|laadst)|(filtrera).{0,60}ladd'
+      - 'ladeplanung|charging (plan|preference)|add\w* charging stops?|state of charge.{0,90}route|planification.{0,20}(recharge|charge)'
+  charging_data:
+    label: Ladestationen finden (fehlen, falsch, umständlich)
+    owner: Ladedaten (Backend)
+    action: 'Ladestationen in App und Auto nach jedem Update automatisch vergleichen.'
+    measure: 'Zahl der Ladestationen, die nur in einem der beiden Systeme erscheinen.'
+    keywords:
+      - '(keine|weder|nicht mehr|fehl\w*|nicht alle|falsch\w*).{0,40}(ladesäul|ladestation|ladepunkt)|(ladesäul|ladestation|ladepunkt)\w*.{0,50}(nicht (mehr )?(an|ge)|fehl|falsch|veraltet)|(suche|suchen|finden)\w*.{0,25}ladestation|ladestation\w*.{0,20}(suche|finden)'
+      - '(no|missing|not all|wrong|doesn.t show|not show\w*).{0,40}(charging (station|point)|chargers)|(charging (station|point)|charger)s?.{0,50}(missing|not (shown|showing|displayed|available)|no longer|out of date|wrong)'
+      - '(plus|manqu\w*|reconna[iî]t).{0,40}bornes?|bornes?.{0,50}(manqu|pas (affich|indiqu)|invisible)|colonnin\w*.{0,50}(non (si )?(ved|mostr|trov)|manca)|puntos? de (re)?carga.{0,60}(no |sin )|mejorar.{0,40}puntos? de (re)?carga'
+      - 'laadpa(al|len).{0,50}(niet|ontbre)|laddst\w*.{0,50}(inte|saknas)|punkty ładowania'
+  send_to_car:
+    label: Ziel vom Handy ans Auto senden
+    owner: App-Fahrzeug-Schnittstelle
+    action: 'Prüfen, ob der Fehler mit Google Maps behoben ist, und das Teilen danach automatisch testen. Im Auto das erkannte Ziel vor dem Start bestätigen lassen.'
+    measure: 'Anteil der gesendeten Ziele, die im Auto korrekt ankommen.'
+    evidence: 'Sechs Personen aus vier Ländern melden im Februar und März 2026 denselben Fehler: Ein Ort aus Google Maps kommt mit falscher Adresse an. Mit Apple Karten klappt es laut zwei von ihnen.'
+    keywords:
+      - '(ziel|adress|route|google ?maps|karten)\w*.{0,60}(send|schick|übertrag|übermitt|übernomm|weitergegeb)|(send|schick|übertrag|übermitt)\w*.{0,60}(\bziel|adress|\broute|\bnavi)'
+      - '(send|sent|sending|transfer|share|sharing|push)\w*.{0,60}(destination|address|location|route|directions|sat ?nav|navigation)|(destination|address|location|route).{0,50}(sent|send|transfer)'
+      - '(envo[iy]|transf[ée]r|partag)\w*.{0,60}(destination|adresse|itinéraire|trajet|gps|navigation)|gps n.a pas reçu|(invi[ao]\w*|inviare|mandare|tras?ferisc).{0,60}(destinazion|indirizz|percors|navigator)'
+      - '(envi|mandar|compartir|exporta|partilh)\w*.{0,60}(destino|dirección|ruta|morada|navegador|gps)|(stur|verzend|doorstur|delen)\w*.{0,60}(bestemming|adres|route|navigatie|auto)|(adres|route|bestemming|pin)\w*.{0,50}(stur|verzend|delen)'
+      - '(skicka|dela)\b.{0,60}(destination|adress|rutt|navi|mb-me|mercedes)|adressen.{0,40}(dela|skicka)|(목적지|주소).{0,30}(전송|보내)|przesyłani'
+  map_update:
+    label: Karten-Updates
+    owner: Kartenauslieferung (OTA)
+    action: 'Status des Karten-Updates in der App zeigen, mit klarer Meldung bei Fehlern.'
+    measure: 'Anteil der erfolgreich abgeschlossenen Karten-Updates.'
+    keywords:
+      - '(?<!google )(?<!apple )\b(karten|navi|navis|navigations?|map|kaart|kart|mappe|mapas?|carte|cartes|sat ?nav|navigatie|navigatore)[ -]{0,2}.{0,14}(update|updat|upgrade|aktualisier|mise ?s? ?à ?jour|aggiorn|actualiz|atualiz|bijwerk|uppdater|aktualizac|업데이트)'
+      - '(update|updaten|updating|aktualisier\w*|mise ?s? ?à ?jour|aggiorna\w*|actualiza\w*|atualiza\w*|uppdater\w*|aktualizac\w*) (of |the |my |der |die |des |du |de |las? |los |delle? |mijn |von |per il ){0,2}(karten|navi\b|navigation|navigatie|navigatore|sat ?nav|maps?\b|kaart|mappe|mapas?\b|cartes?\b|cartograph)'
+      - '(네비|내비|지도).{0,15}업데이트|mapas.{0,30}atualizad|kaartversie|kaartupdate'
+  routing:
+    label: Routenberechnung und Verkehrsdaten
+    owner: Routing-Engine
+    action: 'Gemeldete Umwege sammeln und mit der tatsächlich gefahrenen Strecke vergleichen.'
+    measure: 'Anteil der Fahrten, bei denen Fahrer von der Route abweichen.'
+    keywords:
+      - '(falsche|schlechte|komische|unsinnige|seltsame|umständliche) (route|strecke)|umwege?\b|\bstau\b|stau(umfahr|meld|info|anzeig)|verkehrs(info|daten|meld|lage)|echtzeit ?daten|live ?traffic|route\w* ?berechnung|routenplan\w*.{0,60}(kreis|lädt|geht nicht|funktioniert nicht)'
+      - '(wrong|odd|bad|strange|longer|stupid) (route|routes|way|directions)|traffic (info|data|condition|update|report)|re-?routing|speed cameras?|get off.{0,20}motorway|satnav issues'
+      - '(mauvais|détour)\w*.{0,20}(itinéraire|route|trajet)|info ?trafic|traffico|tráfico|trânsito|verkeersinfo|trafikinfo|autovelox|radares|omweg|fel plats|gps.{0,30}(erreurs|traîne)|zatorów'
+  destination_search:
+    label: Zielsuche und Zieleingabe (auch Sprache)
+    owner: Suche / Sprachassistent
+    action: 'Fehlgeschlagene Suchen auswerten, zuerst Adressen im Ausland und Spracheingabe.'
+    measure: 'Anteil der Suchen ohne ausgewähltes Ergebnis.'
+    keywords:
+      - '(adress\w*|\bziele?|straßen?)\b.{0,40}(nicht gefunden|findet|nicht erkannt)|(findet|erkennt).{0,40}(adress|\bziel|straße)|keine adress\w* gefunden|koordinaten|navi ?eingabe|zieleingabe'
+      - '(can.t|cannot|not|doesn.t|never) find.{0,30}(address|destination|place)|post ?code|coordinates|incorrect destination'
+      - '(trouv|recherch)\w*.{0,30}(adresse|destination)|sélectionner un point sur la carte|(trova|cerca|ricerca)\w*.{0,30}(indirizz|destinazion|mappa)|(encontra|procurar)\w*.{0,30}(direcci|destino|morada)'
+      - '(sprach(eingabe|assist|steuer|befehl)|hey mercedes|voice|vocal|spraak|voz|röst).{0,90}(\bnavi|\bziel|adress|straße|destination|address|\bmap|indirizz|dirección|bestemming)'
+  saved_places:
+    label: Favoriten, Verlauf, Zuhause
+    owner: Navigation UX
+    action: 'Zuhause, Arbeit und letzte Ziele in App und Auto gemeinsam speichern.'
+    measure: 'Anteil der Ziele, die aus Favoriten oder Verlauf gewählt werden.'
+    keywords:
+      - '(favorit|zuhause|zu hause|letzte (suche|ziele)|verlauf|historie|gespeichert).{0,60}(\bziel|adress|\broute|\bkarte|\borte?\b)|(\bziel|adress|\broute|\borte?\b|routenplan|\bkarten)\w*.{0,60}(favorit|speicher|historie|verlauf|letzte suche)'
+      - '(favou?rite|saved?|recent|store).{0,40}(destination|address|places?|route)s?\b|(destination|address|place|route)s?.{0,40}(favou?rite|\bsaved?|history|names?\b)'
+      - '(favori|enregistr|récentes|dernières).{0,50}(adresse|destination)|destinations?.{0,40}(favori|récentes|enregistr)|(preferit|salva|memorizzare).{0,50}(indirizz|destinazion)|destinos.{0,20}favorit|(favoriet|opslaan).{0,50}(adres|bestemming)|favoriter.{0,30}(hem|kart)'
+  map_display:
+    label: Kartendarstellung und Zielführung
+    owner: Navigation UI
+    action: 'Kontrast der Karte im Nachtmodus prüfen und Ladefehler der Karte messen.'
+    measure: 'Anteil der Kartenaufrufe mit Ladefehler.'
+    keywords:
+      - '(kartendarstellung|kartenansicht|\bkarte\b|\bmappe\b).{0,60}(lädt nicht|nicht geladen|nicht angezeigt|kontrast|unübersicht|unleserlich|dunkel|satellit|schwarz|zoom|lesbar|hinterlegt)|keine karte\b|voll-navigation'
+      - '\bmaps?\b.{0,50}(not load|doesn.t (load|work)|won.t load|blank|black|contrast|dark|satellite|zoom|unreadable|not very helpful|not available)|(blank|no|satellite) maps?\b|range on map'
+      - '\bcarte\b.{0,50}(charge pas|contraste|satellite|zoom|lisib|noire)|mappa.{0,50}(non (si )?carica|contrast|satellit|zoom)|mapa.{0,50}(no carga|contraste|satélite|zoom)|vitesse (permise|limite|autorisée)|speed limit|tempolimit'
+      - 'kaart(en|view)?\b.{0,40}(laadt|laden|duidelijk|donker|contrast|zoom)|kart(a|or|orna|an)\b.{0,40}(deaktiv|svart|fungerar inte|laddas inte)'
+  nav_subscription:
+    label: Navi-Dienste kostenpflichtig oder abgeschaltet
+    owner: Produkt / Digitale Extras
+    action: 'Vor Ablauf eines Dienstes früh und klar zeigen, was sich ändert.'
+    measure: 'Beschwerden pro abgelaufenem Dienst.'
+    keywords:
+      - '(\bnavi\b|navigation|navigations(dienste|gerät|paket)|kartenupdate|verkehrsdaten|live traffic|sat ?nav|navigazione|navegación|navegador|navigatie|navigatiepakket|rtti).{0,70}(bezahl|kostenpflicht|\babo\b|abonn|verläng|abgelaufen|nach (3|drei) jahre|subscri|expire|\bpay\b|\bpaid|renew|payant|pagament|\bpago\b|suscri|betaal|abonam|expensive|which is free|jährliche gebühr)'
+      - '(bezahl|kostenpflicht|\babo\b|abonn|verläng|subscri|charging you|\bpay\b|payant|a pagamento|suscri|betaalde|expensive|\bpagare\b).{0,70}(\bnavi\b|navigation|kartenupdate|verkehrsdaten|sat ?nav|navigazione|navegaci|navigatie|mappe)|navigatie.{0,5}betaalde|navi.{0,30}(unbrauchbar|abgeschaltet)|take the sat ?nav'
+  trip_history:
+    label: Gefahrene Strecken ansehen
+    owner: Fahrtdaten / App
+    action: 'Gefahrene Strecken mit Verbrauch in der App anzeigen, nur mit Einwilligung.'
+    measure: 'Nutzung der Funktion nach vier Wochen.'
+    keywords:
+      - '(fahrten|strecken|reise)[- ]?(historie|verlauf|buch|history|log)|die history\b|(trip|travel|journey|drive)s? (history|log|data)|(history|log|record) (of )?(my |the |a )?(trips?|routes?|journeys?|travel)|historical data|day.?s?.? trips?|track your routes'
+      - '(historique|détail|cumul|statistiques)\w*.{0,30}(trajet|parcours|conduite)|trajets?.{0,30}(cumul|effectué|historique)|mes trajets|(storico|salvare).{0,30}(viagg|percors)|(historial|registro|detalle|información).{0,40}(viaj|recorrid|trayect|desplazamiento)|(histórico|historial).{0,30}(viage|trips)'
+      - 'ritgeschiedenis|rit(ten)?registratie|(logg|historik)\w*.{0,30}(resor|resa|körning)|(주행|운행).{0,6}(기록|이력)'
+nav_words: '\bnavi|navig(at|az|ac|aç)|\bgps\b|\brout(e|en|ing|enplan\w*)\b|routen|\bruta|\brotas?\b|\bpercors|itin[ée]rai?r|\btrajet|\bkarten?\b|\bmaps?\b|\bmapp[ae]\b|\bmapas?\b|\bkaart|\bkartor?\b|sat ?nav|zielführ|zielort|\bziele?\b.{0,30}(auto|fahrzeug|navi|send)|lades(äul|tation)|ladepunkt|ladeplan|charging (station|point|stop)|chargers\b|\bbornes?\b|colonnin|cargador|punto de carga|laadpa(al|len)|laadst|laadpunt|laddst|laddstolp|ładowark|carregador|destinat(ion|io)|destinazion|\bdestinos?\b|bestemming|zwischen(ziel|stop|halt)|내비|네비|목적지|경로|지도|충전소'

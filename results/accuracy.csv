@@ -1,0 +1,14 @@
+theme,precision,recall,f1,support
+route_editing,1.0,1.0,1.0,13.0
+charging_planning,0.857,1.0,0.923,6.0
+charging_data,0.714,0.714,0.714,7.0
+send_to_car,0.857,0.818,0.837,22.0
+map_update,0.7,0.875,0.778,8.0
+routing,0.909,0.714,0.8,14.0
+destination_search,0.667,0.8,0.727,5.0
+saved_places,1.0,0.667,0.8,6.0
+map_display,1.0,1.0,1.0,4.0
+nav_subscription,1.0,0.4,0.571,10.0
+trip_history,1.0,0.889,0.941,9.0
+all themes (micro),0.874,0.798,0.834,104.0
+any theme,0.951,0.857,0.902,91.0
