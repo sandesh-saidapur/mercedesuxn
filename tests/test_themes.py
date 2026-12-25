@@ -3,6 +3,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import pytest
+import yaml
 
 from navradar.classify import ThemeModel, load_gold
 from navradar.embed import full_text, passages_frame
@@ -74,3 +75,12 @@ def test_missing_reviews_are_dropped_from_the_labels(tax):
     none = pd.DataFrame({"review_id": ["x"], "title": ["a"], "text": ["b"], "rating": [3]})
     gold, y = load_gold(ROOT / "labels/gold.csv", none, tax)
     assert len(gold) == len(y) == 0
+
+
+def test_every_text_exists_in_both_languages(tax):
+    for name, text in tax.texts.items():
+        for field, german in text["de"].items():
+            assert bool(german) == bool(text["en"][field]), f"{name}.{field}"
+            assert not german or german != text["en"][field] or field == "owner", f"{name}.{field}"
+    for alert in yaml.safe_load((ROOT / "config/findings.yaml").read_text())["alerts"]:
+        assert alert["note"] and alert["note_en"]

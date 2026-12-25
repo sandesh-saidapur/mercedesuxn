@@ -42,15 +42,15 @@ def accuracy(df: pd.DataFrame, tax: Taxonomy, labels: Path, cache: Path) -> tupl
     return report(truth, pred, tax.names), [float(c) for c in ci]
 
 
-def explain(alerts: list[dict], check: str, signal: str, period: str) -> str:
-    """Find the note a person wrote about an alert."""
+def explain(alerts: list[dict], check: str, signal: str, period: str) -> dict | None:
+    """Find the note about an alert, in both languages."""
     for a in alerts:
         if a["check"] == check and a["signal"] == signal:
             if str(a.get("period", "")) == period or (
                 "from" in a and str(a["from"]) <= period <= str(a["to"])
             ):
-                return a["note"]
-    return ""
+                return {"de": a["note"], "en": a["note_en"]}
+    return None
 
 
 def run_watch(own, recent, make_pairs, signals: list[str], gap: int, notes: list[dict], name: str) -> dict:
@@ -146,16 +146,7 @@ def build(root: Path, db: Path | None = None, out: Path | None = None) -> dict:
         "home": home,
         "as_of": f"{own.date.max():%Y-%m-%d}",
         "from": f"{year.date.min():%Y-%m-%d}",
-        "themes": {
-            n: {
-                "label": tax.labels[n],
-                "owner": tax.owners[n],
-                "action": tax.actions[n],
-                "measure": tax.measures[n],
-                "evidence": tax.evidence[n],
-            }
-            for n in tax.names
-        },
+        "themes": tax.texts,
         "scopes": scopes,
         "watch": checks,
         "germany_from": f"{own.loc[own.country == 'de', 'date'].min():%Y-%m-%d}",

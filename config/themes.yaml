@@ -1,6 +1,7 @@
 # Navigation themes. "owner" is an assumption about who would fix the problem, to be corrected by the team.
 # "action" and "measure" are proposals for the discussion with the team.
 # "evidence" is what came out when the reviews were read (AI-assisted, 25 December 2026).
+# "en" holds the same texts in English for the language switch.
 # "keywords" are regular expressions in the review languages (de, en, fr, it, es, nl, sv, pl, pt, ko).
 themes:
   route_editing:
@@ -9,6 +10,12 @@ themes:
     action: 'Zwischenziele in der Routenplanung der App anbieten und die ganze Route ans Auto senden.'
     measure: 'Anteil der Routen mit mindestens einem Zwischenziel; weniger Nennungen im nächsten Release.'
     evidence: '16 von 21 Personen wünschen sich Zwischenziele in der App. Im Auto gibt es sie laut einer Bewertung schon.'
+    en:
+      label: 'Change the route (stops, alternatives)'
+      owner: 'Route planning'
+      action: 'Offer intermediate stops in the app and send the whole route to the car.'
+      measure: 'Share of routes with at least one intermediate stop; fewer mentions in the next release.'
+      evidence: '16 of 21 people want intermediate stops in the app. According to one review, the car already has them.'
     keywords:
       - 'zwischen(ziel|stop|halt|station|punkt)|mehrere[nr]? (stop|station|ziel|halt)'
       - 'way ?points?|multi(ple)?[- ](stops?|destinations?|leg)|(more than one|several|additional|temporary|intermediate) (stops?|destinations?)'
@@ -23,6 +30,12 @@ themes:
     action: 'Die gewählten Anbieter nach einem Neustart behalten. Danach Filter für Preis und hohe Ladeleistung ergänzen.'
     measure: 'Anteil der Fahrten, bei denen Fahrer den geplanten Ladestopp manuell ändern.'
     evidence: 'Einen Filter für Anbieter gibt es laut zwei Bewertungen inzwischen. Offen bleiben die gespeicherte Auswahl, der Preis und weitere Anbieter.'
+    en:
+      label: 'Adapt the charging plan (provider, price, power)'
+      owner: 'Charging planning'
+      action: 'Keep the chosen providers after a restart. Then add filters for price and high charging power.'
+      measure: 'Share of trips on which drivers change the planned charging stop by hand.'
+      evidence: 'According to two reviews, a provider filter now exists. Still open: keeping the choice, price, and more providers.'
     keywords:
       - '(anbieter|betreiber|ladepartner|ladestation|ladesäule|ladekarte|ionity|enbw|fastned|supercharger).{0,70}(filter|auswähl|auswahl|bevorzug|präfer|favorit|ausschließ|ausblend)'
       - '(filter|bevorzug|präfer|favorit|ausschließ|ausblend).{0,70}(anbieter|betreiber|lades(äule|tation)|ladepunkt|schnelllad|ionity)'
@@ -35,6 +48,11 @@ themes:
     owner: Ladedaten (Backend)
     action: 'Ladestationen in App und Auto nach jedem Update automatisch vergleichen.'
     measure: 'Zahl der Ladestationen, die nur in einem der beiden Systeme erscheinen.'
+    en:
+      label: 'Find charging stations (missing, wrong, awkward)'
+      owner: 'Charging data (backend)'
+      action: 'Compare the charging stations in app and car automatically after every update.'
+      measure: 'Number of charging stations that appear in only one of the two systems.'
     keywords:
       - '(keine|weder|nicht mehr|fehl\w*|nicht alle|falsch\w*).{0,40}(ladesäul|ladestation|ladepunkt)|(ladesäul|ladestation|ladepunkt)\w*.{0,50}(nicht (mehr )?(an|ge)|fehl|falsch|veraltet)|(suche|suchen|finden)\w*.{0,25}ladestation|ladestation\w*.{0,20}(suche|finden)'
       - '(no|missing|not all|wrong|doesn.t show|not show\w*).{0,40}(charging (station|point)|chargers)|(charging (station|point)|charger)s?.{0,50}(missing|not (shown|showing|displayed|available)|no longer|out of date|wrong)'
@@ -46,6 +64,12 @@ themes:
     action: 'Prüfen, ob der Fehler mit Google Maps behoben ist, und das Teilen danach automatisch testen. Im Auto das erkannte Ziel vor dem Start bestätigen lassen.'
     measure: 'Anteil der gesendeten Ziele, die im Auto korrekt ankommen.'
     evidence: 'Sechs Personen aus vier Ländern melden im Februar und März 2026 denselben Fehler: Ein Ort aus Google Maps kommt mit falscher Adresse an. Mit Apple Karten klappt es laut zwei von ihnen.'
+    en:
+      label: 'Send a destination from phone to car'
+      owner: 'App-to-car interface'
+      action: 'Check whether the Google Maps fault is fixed, then test sharing automatically. In the car, let drivers confirm the recognised destination before setting off.'
+      measure: 'Share of sent destinations that arrive correctly in the car.'
+      evidence: 'In February and March 2026, six people in four countries report the same fault: a place from Google Maps arrives with a wrong address. Two of them say it works with Apple Maps.'
     keywords:
       - '(ziel|adress|route|google ?maps|karten)\w*.{0,60}(send|schick|übertrag|übermitt|übernomm|weitergegeb)|(send|schick|übertrag|übermitt)\w*.{0,60}(\bziel|adress|\broute|\bnavi)'
       - '(send|sent|sending|transfer|share|sharing|push)\w*.{0,60}(destination|address|location|route|directions|sat ?nav|navigation)|(destination|address|location|route).{0,50}(sent|send|transfer)'
@@ -57,6 +81,11 @@ themes:
     owner: Kartenauslieferung (OTA)
     action: 'Status des Karten-Updates in der App zeigen, mit klarer Meldung bei Fehlern.'
     measure: 'Anteil der erfolgreich abgeschlossenen Karten-Updates.'
+    en:
+      label: 'Map updates'
+      owner: 'Map delivery (OTA)'
+      action: 'Show the status of the map update in the app, with a clear message when it fails.'
+      measure: 'Share of map updates that finish successfully.'
     keywords:
       - '(?<!google )(?<!apple )\b(karten|navi|navis|navigations?|map|kaart|kart|mappe|mapas?|carte|cartes|sat ?nav|navigatie|navigatore)[ -]{0,2}.{0,14}(update|updat|upgrade|aktualisier|mise ?s? ?à ?jour|aggiorn|actualiz|atualiz|bijwerk|uppdater|aktualizac|업데이트)'
       - '(update|updaten|updating|aktualisier\w*|mise ?s? ?à ?jour|aggiorna\w*|actualiza\w*|atualiza\w*|uppdater\w*|aktualizac\w*) (of |the |my |der |die |des |du |de |las? |los |delle? |mijn |von |per il ){0,2}(karten|navi\b|navigation|navigatie|navigatore|sat ?nav|maps?\b|kaart|mappe|mapas?\b|cartes?\b|cartograph)'
@@ -66,6 +95,11 @@ themes:
     owner: Routing-Engine
     action: 'Gemeldete Umwege sammeln und mit der tatsächlich gefahrenen Strecke vergleichen.'
     measure: 'Anteil der Fahrten, bei denen Fahrer von der Route abweichen.'
+    en:
+      label: 'Route calculation and traffic data'
+      owner: 'Routing engine'
+      action: 'Collect reported detours and compare them with the route actually driven.'
+      measure: 'Share of trips on which drivers leave the route.'
     keywords:
       - '(falsche|schlechte|komische|unsinnige|seltsame|umständliche) (route|strecke)|umwege?\b|\bstau\b|stau(umfahr|meld|info|anzeig)|verkehrs(info|daten|meld|lage)|echtzeit ?daten|live ?traffic|route\w* ?berechnung|routenplan\w*.{0,60}(kreis|lädt|geht nicht|funktioniert nicht)'
       - '(wrong|odd|bad|strange|longer|stupid) (route|routes|way|directions)|traffic (info|data|condition|update|report)|re-?routing|speed cameras?|get off.{0,20}motorway|satnav issues'
@@ -75,6 +109,11 @@ themes:
     owner: Suche / Sprachassistent
     action: 'Fehlgeschlagene Suchen auswerten, zuerst Adressen im Ausland und Spracheingabe.'
     measure: 'Anteil der Suchen ohne ausgewähltes Ergebnis.'
+    en:
+      label: 'Destination search and entry (including voice)'
+      owner: 'Search / voice assistant'
+      action: 'Analyse failed searches, starting with addresses abroad and voice input.'
+      measure: 'Share of searches without a selected result.'
     keywords:
       - '(adress\w*|\bziele?|straßen?)\b.{0,40}(nicht gefunden|findet|nicht erkannt)|(findet|erkennt).{0,40}(adress|\bziel|straße)|keine adress\w* gefunden|koordinaten|navi ?eingabe|zieleingabe'
       - '(can.t|cannot|not|doesn.t|never) find.{0,30}(address|destination|place)|post ?code|coordinates|incorrect destination'
@@ -85,6 +124,11 @@ themes:
     owner: Navigation UX
     action: 'Zuhause, Arbeit und letzte Ziele in App und Auto gemeinsam speichern.'
     measure: 'Anteil der Ziele, die aus Favoriten oder Verlauf gewählt werden.'
+    en:
+      label: 'Favourites, history, home'
+      owner: 'Navigation UX'
+      action: 'Store home, work and recent destinations jointly in app and car.'
+      measure: 'Share of destinations chosen from favourites or history.'
     keywords:
       - '(favorit|zuhause|zu hause|letzte (suche|ziele)|verlauf|historie|gespeichert).{0,60}(\bziel|adress|\broute|\bkarte|\borte?\b)|(\bziel|adress|\broute|\borte?\b|routenplan|\bkarten)\w*.{0,60}(favorit|speicher|historie|verlauf|letzte suche)'
       - '(favou?rite|saved?|recent|store).{0,40}(destination|address|places?|route)s?\b|(destination|address|place|route)s?.{0,40}(favou?rite|\bsaved?|history|names?\b)'
@@ -94,6 +138,11 @@ themes:
     owner: Navigation UI
     action: 'Kontrast der Karte im Nachtmodus prüfen und Ladefehler der Karte messen.'
     measure: 'Anteil der Kartenaufrufe mit Ladefehler.'
+    en:
+      label: 'Map display and guidance'
+      owner: 'Navigation UI'
+      action: 'Check the contrast of the map in night mode and measure map loading errors.'
+      measure: 'Share of map views with a loading error.'
     keywords:
       - '(kartendarstellung|kartenansicht|\bkarte\b|\bmappe\b).{0,60}(lädt nicht|nicht geladen|nicht angezeigt|kontrast|unübersicht|unleserlich|dunkel|satellit|schwarz|zoom|lesbar|hinterlegt)|keine karte\b|voll-navigation'
       - '\bmaps?\b.{0,50}(not load|doesn.t (load|work)|won.t load|blank|black|contrast|dark|satellite|zoom|unreadable|not very helpful|not available)|(blank|no|satellite) maps?\b|range on map'
@@ -104,6 +153,11 @@ themes:
     owner: Produkt / Digitale Extras
     action: 'Vor Ablauf eines Dienstes früh und klar zeigen, was sich ändert.'
     measure: 'Beschwerden pro abgelaufenem Dienst.'
+    en:
+      label: 'Navigation services paid or switched off'
+      owner: 'Product / digital extras'
+      action: 'Show early and clearly what will change before a service expires.'
+      measure: 'Complaints per expired service.'
     keywords:
       - '(\bnavi\b|navigation|navigations(dienste|gerät|paket)|kartenupdate|verkehrsdaten|live traffic|sat ?nav|navigazione|navegación|navegador|navigatie|navigatiepakket|rtti).{0,70}(bezahl|kostenpflicht|\babo\b|abonn|verläng|abgelaufen|nach (3|drei) jahre|subscri|expire|\bpay\b|\bpaid|renew|payant|pagament|\bpago\b|suscri|betaal|abonam|expensive|which is free|jährliche gebühr)'
       - '(bezahl|kostenpflicht|\babo\b|abonn|verläng|subscri|charging you|\bpay\b|payant|a pagamento|suscri|betaalde|expensive|\bpagare\b).{0,70}(\bnavi\b|navigation|kartenupdate|verkehrsdaten|sat ?nav|navigazione|navegaci|navigatie|mappe)|navigatie.{0,5}betaalde|navi.{0,30}(unbrauchbar|abgeschaltet)|take the sat ?nav'
@@ -112,6 +166,11 @@ themes:
     owner: Fahrtdaten / App
     action: 'Gefahrene Strecken mit Verbrauch in der App anzeigen, nur mit Einwilligung.'
     measure: 'Nutzung der Funktion nach vier Wochen.'
+    en:
+      label: 'View past trips'
+      owner: 'Trip data / app'
+      action: 'Show past trips with consumption in the app, only with consent.'
+      measure: 'Use of the feature after four weeks.'
     keywords:
       - '(fahrten|strecken|reise)[- ]?(historie|verlauf|buch|history|log)|die history\b|(trip|travel|journey|drive)s? (history|log|data)|(history|log|record) (of )?(my |the |a )?(trips?|routes?|journeys?|travel)|historical data|day.?s?.? trips?|track your routes'
       - '(historique|détail|cumul|statistiques)\w*.{0,30}(trajet|parcours|conduite)|trajets?.{0,30}(cumul|effectué|historique)|mes trajets|(storico|salvare).{0,30}(viagg|percors)|(historial|registro|detalle|información).{0,40}(viaj|recorrid|trayect|desplazamiento)|(histórico|historial).{0,30}(viage|trips)'

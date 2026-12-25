@@ -6,32 +6,39 @@ alerts:
     signal: low_rating
     period: 1.53.0
     note: 'Ursache gefunden: Das Update lief nur noch ab iOS 16. Besitzer älterer iPhones konnten die App nicht mehr nutzen.'
+    note_en: 'Cause found: the update only ran on iOS 16 or newer. Owners of older iPhones could no longer use the app.'
   - check: release
     signal: low_rating
     period: 1.73.1
     note: 'Keine einzelne Ursache gefunden: gemischte Beschwerden, zum Beispiel über veraltete Fahrzeugdaten, Werbung und Kosten. Kann Zufall sein.'
+    note_en: 'No single cause found: mixed complaints, for example about outdated vehicle data, advertising and costs. May be chance.'
   - check: weekly
     signal: send_to_car
     from: 2026-02-01
     to: 2026-04-15
     note: 'Ursache eingegrenzt: Orte aus Google Maps kamen mit falscher Adresse im Auto an (sechs Personen, vier Länder). Kein Alarm bei den Versionen, weil die Version schon zwei Monate alt war.'
+    note_en: 'Cause narrowed down: places from Google Maps arrived in the car with a wrong address (six people, four countries). The version check raised no alert because the version was already two months old.'
   - check: weekly
     signal: any_theme
     from: 2026-02-01
     to: 2026-04-15
     note: 'Gleiche Ursache wie beim Thema „Ziel vom Handy ans Auto senden“.'
+    note_en: 'Same cause as for the theme “Send a destination from phone to car”.'
   - check: weekly
     signal: route_editing
     from: 2026-05-01
     to: 2026-06-30
     note: 'Kein Defekt: vier Wünsche nach Zwischenzielen und Rückweg. Kann Zufall sein.'
+    note_en: 'Not a fault: four wishes for intermediate stops and return trips. May be chance.'
   - check: weekly
     signal: any_theme
     from: 2026-05-01
     to: 2026-06-30
     note: 'Keine einzelne Ursache gefunden: verschiedene Navigationsthemen. Kann Zufall sein.'
+    note_en: 'No single cause found: various navigation themes. May be chance.'
   - check: weekly
     signal: charging_planning
     from: 2026-09-01
     to: 2026-10-31
     note: 'Kein klarer Defekt: Der Anbieter-Filter kam in dieser Zeit dazu, viele wünschen mehr Auswahl. Eine Person meldet fehlende Ladestationen nach einem Update.'
+    note_en: 'No clear fault: the provider filter was added during this time, and many want more choice. One person reports missing charging stations after an update.'

@@ -6,7 +6,7 @@ An independent student project. It is not affiliated with Mercedes-Benz, BMW or 
 
 ![Weekly check for the theme "sending a destination to the car", with an alert in February 2026](docs/update-watch.jpg)
 
-**Dashboard:** download [`results/dashboard.html`](results/dashboard.html) and open it in a browser. It is one file, in German, with views for leadership, product and engineering.
+**Dashboard:** [German](https://sandesh-saidapur.github.io/mercedesuxn/) · [English](https://sandesh-saidapur.github.io/mercedesuxn/?lang=en), with views for leadership, product and engineering. It is a single file, [`results/dashboard.html`](results/dashboard.html), which also works offline.
 
 ## What it found
 

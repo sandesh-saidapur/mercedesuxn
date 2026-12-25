@@ -14,13 +14,15 @@ import yaml
 @dataclass(frozen=True)
 class Taxonomy:
     names: list[str]
-    labels: dict[str, str]
-    owners: dict[str, str]
-    actions: dict[str, str]
-    measures: dict[str, str]
-    evidence: dict[str, str]
+    texts: dict[str, dict]  # theme -> language -> label, owner, action, measure, evidence
     patterns: dict[str, re.Pattern]
     nav_words: re.Pattern
+
+
+def _texts(theme: dict) -> dict[str, str]:
+    return {k: theme[k] for k in ("label", "owner", "action", "measure")} | {
+        "evidence": theme.get("evidence", "")
+    }
 
 
 def load_taxonomy(path: Path) -> Taxonomy:
@@ -29,11 +31,7 @@ def load_taxonomy(path: Path) -> Taxonomy:
     flags = re.IGNORECASE
     return Taxonomy(
         names=list(themes),
-        labels={k: v["label"] for k, v in themes.items()},
-        owners={k: v["owner"] for k, v in themes.items()},
-        actions={k: v["action"] for k, v in themes.items()},
-        measures={k: v["measure"] for k, v in themes.items()},
-        evidence={k: v.get("evidence", "") for k, v in themes.items()},
+        texts={k: {"de": _texts(v), "en": _texts(v["en"])} for k, v in themes.items()},
         patterns={
             k: re.compile("|".join(f"(?:{p})" for p in v["keywords"]), flags) for k, v in themes.items()
         },
